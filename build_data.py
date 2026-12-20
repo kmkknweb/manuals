@@ -274,7 +274,7 @@ for x in items:
     for r in x["related"]:assert r in ids,(x["id"],r)
     assert x["url"].startswith("https://")
     assert all(len(y["steps"])>=1 for y in x["sections"])
-data=dict(version="1.0.0",updated="20 ธันวาคม 2569",categories=[dict(id=i,title=t,icon=icon) for i,t,icon in cats],manuals=items,
+data=dict(version="1.0.1",updated="20 ธันวาคม 2569",categories=[dict(id=i,title=t,icon=icon) for i,t,icon in cats],manuals=items,
     pending=[
       dict(title="ระบบประมูลงานสมโภช 2570 / โคมตรุษจีน / กิจกรรมส่งส้ม",note="พบชื่อในทะเบียน Handover แต่ยังไม่พบทางเข้าเว็บที่ยืนยันชัดเจน"),
       dict(title="Dashboard ติดตามงานสมโภชและ LINE โคมจิ๋ว",note="ตรวจลิงก์และสถานะเชื่อมข้อมูลกลางก่อนทำคู่มือเฉพาะช่องทาง"),
