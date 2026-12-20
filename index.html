@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#721f33"><meta name="description" content="ศูนย์รวมคู่มือการใช้งานระบบของสมาคมปึงเถ่ากงม่าขอนแก่น">
+<title>คู่มือการใช้งานระบบ | สมาคมปึงเถ่ากงม่าขอนแก่น</title>
+<link rel="icon" href="https://kmkknweb.github.io/webportal/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+</head>
+<body>
+<header class="topbar">
+  <a href="./" class="brand" aria-label="หน้าหลักศูนย์คู่มือ"><img src="https://kmkknweb.github.io/webportal/logo.png" alt="ตราสมาคม"><span><strong>ศูนย์รวมคู่มือการใช้งานระบบ</strong><small>สมาคมปึงเถ่ากงม่าขอนแก่น</small></span></a>
+  <div class="top-actions"><a class="portal-link" href="https://kmkknweb.github.io/webportal/">กลับ Web Portal</a><span class="version" id="version">v1.0.0</span></div>
+</header>
+<main id="main">
+<section id="home">
+  <section class="hero"><div class="hero-inner"><div><h1>คู่มือการใช้งานระบบ</h1><p>เลือกคู่มือที่ต้องการ อ่านวิธีใช้งาน แล้วเปิดระบบได้โดยตรง</p><div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="ค้นหาชื่อระบบ เมนู หรือคำสำคัญ" aria-label="ค้นหาคู่มือ"></div></div><div class="hero-count"><strong id="totalCount">–</strong><span>คู่มือการใช้งาน</span><span id="updated"></span></div></div></section>
+  <div class="content">
+    <section class="category-section"><h2>หมวดคู่มือ</h2><div class="categories" id="categories"></div></section>
+    <section class="results-section"><div class="results-head"><div><h2 id="resultTitle">คู่มือทั้งหมด</h2><p id="resultCount" role="status" aria-live="polite"></p></div><label class="role-filter">ผู้ใช้งาน <select id="role"><option value="">ทุกกลุ่ม</option><option>ผู้ใช้งานทั่วไป</option><option>เจ้าหน้าที่และสมาชิก</option><option>ผู้มีสิทธิ์ดูแล</option></select></label></div><div class="manual-grid" id="manualList"></div></section>
+    <details class="review-note" id="reviewNote"><summary>รายการที่รอตรวจสอบเพิ่มเติม</summary><p>รายการด้านล่างพบในทะเบียนระบบเดิม แต่ยังไม่ยืนยันทางเข้าใช้งานจริงหรือขั้นตอนภายใน จึงยังไม่สร้างคำแนะนำที่อาจคลาดเคลื่อน</p><ul id="pendingList"></ul></details>
+  </div>
+</section>
+<section id="detail" hidden class="detail-shell" aria-live="polite">
+  <div class="detail-top"><button class="back" id="back" type="button">← กลับรายการคู่มือ</button><div class="detail-actions"><button id="share" type="button">คัดลอกลิงก์คู่มือ</button><button id="print" type="button">พิมพ์ / PDF</button></div></div>
+  <article id="article" class="article"></article>
+  <div id="related"></div>
+</section>
+<noscript><p>เว็บไซต์นี้ต้องเปิด JavaScript เพื่อค้นหาและอ่านคู่มือ</p></noscript>
+</main>
+<footer><div><strong>สมาคมปึงเถ่ากงม่าขอนแก่น</strong><small>คู่มือการใช้งานระบบ · สำหรับผู้ใช้งาน</small></div><a href="https://kmkknweb.github.io/webportal/manuals.html">เอกสารองค์กรและคู่มือเดิม</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js?v=1.0.0"></script><script src="app.js?v=1.0.0"></script>
+</body></html>
