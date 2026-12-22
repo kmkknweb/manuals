@@ -3,7 +3,7 @@
 const data=window.MANUALS_DATA, $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 const catById=new Map(data.categories.map(c=>[c.id,c])),byId=new Map(data.manuals.map(m=>[m.id,m]));
-const state={category:"",query:"",role:"",manual:""};
+const state={category:"",query:"",role:"",manual:""};const systems=data.systems;
 const paths={
  all:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
  file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>',
@@ -20,23 +20,16 @@ const urlFor=id=>'?manual='+encodeURIComponent(id);
 function categoryTitle(id){return catById.get(id)?.title||"คู่มือทั้งหมด"}
 function role(m){return '<span class="meta-category">'+esc(categoryTitle(m.category))+'</span><span class="meta-role">· '+esc(m.role)+'</span>'}
 function card(m){return '<article class="manual-card"><div class="manual-meta">'+role(m)+(m.status==="limited"?'<span class="limited">รอตรวจขั้นตอนภายใน</span>':'')+'</div><h3><a href="'+urlFor(m.id)+'" data-manual="'+esc(m.id)+'">'+esc(m.title)+'</a></h3><p>'+esc(m.summary)+'</p><div class="card-actions"><a class="read-link" data-manual="'+esc(m.id)+'" href="'+urlFor(m.id)+'">อ่านคู่มือ</a><a class="system-link" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">เข้าสู่ระบบ ↗</a></div></article>'}
-function showCategories(){
- const all=[{id:"",title:"คู่มือทั้งหมด",icon:"all"},...data.categories];
- $("categories").innerHTML=all.map(c=>{const count=c.id?data.manuals.filter(m=>m.category===c.id).length:data.manuals.length;return '<button type="button" class="category'+(state.category===c.id?' active':'')+'" data-cat="'+esc(c.id)+'" aria-pressed="'+String(state.category===c.id)+'"><span class="cat-icon">'+icon(c.icon)+'</span><span class="cat-text">'+esc(c.title)+'<small>'+count+' คู่มือ</small></span></button>'}).join("");
-}
+function showCategories(){ $("categories").innerHTML=systems.map(c=>'<button type="button" class="category'+(state.category===c.id?' active':'')+'" data-cat="'+esc(c.id)+'" aria-pressed="'+String(state.category===c.id)+'"><span class="cat-icon">'+icon(c.id==='ai'?'spark':c.id==='assets'?'box':c.id==='games'?'game':c.id==='event'?'calendar':'file')+'</span><span class="cat-text">'+esc(c.title)+'</span></button>').join("");}
 const normalize=s=>String(s||"").toLowerCase().normalize("NFKC").replace(/\s+/g," ").trim();
 const hay=new Map(data.manuals.map(m=>[m.id,normalize([m.title,m.summary,m.role,categoryTitle(m.category),...m.sections.flatMap(s=>[s.title,...s.steps]),...m.problems].join(" "))]));
-function renderList(){
- const q=normalize(state.query);const list=data.manuals.filter(m=>(!state.category||state.category===m.category)&&(!state.role||state.role===m.role)&&(!q||q.split(" ").every(word=>hay.get(m.id).includes(word))));
- $("resultTitle").textContent=categoryTitle(state.category);$("resultCount").textContent="แสดง "+list.length+" จาก "+data.manuals.length+" คู่มือ";
- $("manualList").innerHTML=list.length?list.map(card).join(""):'<div class="empty"><strong>ไม่พบคู่มือที่ตรงกับคำค้น</strong><br>ลองใช้คำสั้น ๆ หรือเลือกหมวดคู่มือทั้งหมด</div>';
-}
+function renderList(){const q=normalize(state.query),sys=systems.find(x=>x.id===state.category);$("resultTitle").textContent=sys?sys.title:q?"ผลการค้นหา":"เลือกระบบงานด้านบน";if(!sys&&!q){$("resultCount").textContent="กดเลือกระบบเพื่อดูบริการและคู่มือ";$("manualList").innerHTML="";return}const list=data.manuals.filter(m=>(!sys||sys.manuals.includes(m.id))&&(!state.role||state.role===m.role)&&(!q||q.split(" ").every(word=>hay.get(m.id).includes(word))));$("resultCount").textContent=list.length+" รายการ";$("manualList").innerHTML=list.length?list.map(card).join(""):'<div class="empty">ไม่พบรายการ</div>';}
 function navigate(id,push=true){
- if(id&&!byId.has(id)){id="";toast("ไม่พบคู่มือที่ระบุ");push=false}
+ id=({"festival-tracking":"activity-board","khomjiw-committee":"khomjiw"})[id]||id;if(id&&!byId.has(id)){id="";toast("ไม่พบคู่มือที่ระบุ");push=false}
  if(push)history.pushState({manual:id},"",id?urlFor(id):location.pathname);
  state.manual=id;
  if(!id){$("detail").hidden=true;$("home").hidden=false;document.title="คู่มือการใช้งานระบบ | สมาคมปึงเถ่ากงม่าขอนแก่น";showCategories();renderList();window.scrollTo(0,0);return}
- const m=byId.get(id);
+ const m=byId.get(id);state.category=systems.find(x=>x.manuals.includes(id))?.id||"";
  $("home").hidden=true;$("detail").hidden=false;
  document.title=m.title+" | ศูนย์รวมคู่มือการใช้งานระบบ";
  const sections=m.sections.map((s,i)=>'<section class="manual-section" id="step-'+i+'"><h2>'+esc(s.title)+'</h2><ol class="steps">'+s.steps.map(t=>'<li><span>'+esc(t)+'</span></li>').join("")+'</ol></section>').join("");
@@ -60,7 +53,7 @@ $("back").addEventListener("click",()=>navigate(""));
 $("share").addEventListener("click",copy);
 $("print").addEventListener("click",()=>window.print());
 window.addEventListener("popstate",()=>navigate(new URLSearchParams(location.search).get("manual")||"",false));
-$("version").textContent="v"+data.version;$("totalCount").textContent=data.manuals.length;$("updated").textContent="ปรับปรุง "+data.updated;
+$("version").textContent="v"+data.version;$("totalCount").textContent=systems.length;$("updated").textContent="ปรับปรุง "+data.updated;
 $("pendingList").innerHTML=data.pending.map(x=>'<li><strong>'+esc(x.title)+'</strong> — '+esc(x.note)+'</li>').join("");
 showCategories();renderList();navigate(new URLSearchParams(location.search).get("manual")||"",false);
 })();
