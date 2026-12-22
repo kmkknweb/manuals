@@ -23,7 +23,7 @@ function card(m){return '<article class="manual-card"><div class="manual-meta">'
 function showCategories(){ $("categories").innerHTML=systems.map(c=>'<button type="button" class="category'+(state.category===c.id?' active':'')+'" data-cat="'+esc(c.id)+'" aria-pressed="'+String(state.category===c.id)+'"><span class="cat-icon">'+icon(c.id==='ai'?'spark':c.id==='assets'?'box':c.id==='games'?'game':c.id==='event'?'calendar':'file')+'</span><span class="cat-text">'+esc(c.title)+'</span></button>').join("");}
 const normalize=s=>String(s||"").toLowerCase().normalize("NFKC").replace(/\s+/g," ").trim();
 const hay=new Map(data.manuals.map(m=>[m.id,normalize([m.title,m.summary,m.role,categoryTitle(m.category),...m.sections.flatMap(s=>[s.title,...s.steps]),...m.problems].join(" "))]));
-function renderList(){const q=normalize(state.query),sys=systems.find(x=>x.id===state.category);$("resultTitle").textContent=sys?sys.title:q?"ผลการค้นหา":"เลือกระบบงานด้านบน";if(!sys&&!q){$("resultCount").textContent="กดเลือกระบบเพื่อดูบริการและคู่มือ";$("manualList").innerHTML="";return}const list=data.manuals.filter(m=>(!sys||sys.manuals.includes(m.id))&&(!state.role||state.role===m.role)&&(!q||q.split(" ").every(word=>hay.get(m.id).includes(word))));$("resultCount").textContent=list.length+" รายการ";$("manualList").innerHTML=list.length?list.map(card).join(""):'<div class="empty">ไม่พบรายการ</div>';}
+function renderList(){const q=normalize(state.query),sys=systems.find(x=>x.id===state.category);$("systemsHome").hidden=!sys&&!q;$("resultTitle").textContent=sys?sys.title:q?"ผลการค้นหา":"เลือกระบบงานด้านบน";if(!sys&&!q){$("resultCount").textContent="กดเลือกระบบเพื่อดูบริการและคู่มือ";$("manualList").innerHTML="";return}const list=data.manuals.filter(m=>(!sys||sys.manuals.includes(m.id))&&(!state.role||state.role===m.role)&&(!q||q.split(" ").every(word=>hay.get(m.id).includes(word))));$("resultCount").textContent=list.length+" รายการ";$("manualList").innerHTML=list.length?list.map(card).join(""):'<div class="empty">ไม่พบรายการ</div>';}
 function navigate(id,push=true){
  id=({"festival-tracking":"activity-board","khomjiw-committee":"khomjiw"})[id]||id;if(id&&!byId.has(id)){id="";toast("ไม่พบคู่มือที่ระบุ");push=false}
  if(push)history.pushState({manual:id},"",id?urlFor(id):location.pathname);
@@ -49,7 +49,7 @@ document.addEventListener("click",e=>{
 });
 $("search").addEventListener("input",e=>{state.query=e.target.value;renderList()});
 $("role").addEventListener("change",e=>{state.role=e.target.value;renderList()});
-$("back").addEventListener("click",()=>navigate(""));
+$("back").addEventListener("click",()=>navigate(""));function resetHome(){state.category="";state.query="";state.role="";$("search").value="";$("role").value="";navigate("")}$("homeButton").addEventListener("click",resetHome);$("systemsHome").addEventListener("click",resetHome);
 $("share").addEventListener("click",copy);
 $("print").addEventListener("click",()=>window.print());
 window.addEventListener("popstate",()=>navigate(new URLSearchParams(location.search).get("manual")||"",false));
