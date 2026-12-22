@@ -1,5 +1,5 @@
 window.MANUALS_DATA = {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "updated": "22 ธันวาคม 2569",
   "categories": [
     {
