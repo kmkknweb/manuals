@@ -1,5 +1,5 @@
 window.MANUALS_DATA = {
-  "version": "1.0.11",
+  "version": "1.1.0",
   "updated": "22 ธันวาคม 2569",
   "categories": [
     {
@@ -2362,6 +2362,119 @@ window.MANUALS_DATA = {
     {
       "title": "ระบบสนับสนุนเบื้องหลังและสถิติอื่น ๆ",
       "note": "ทะเบียนมี Apps Script ฐานข้อมูล และเครื่องมือทดสอบบางรายการ แต่ไม่จำเป็นต้องมีคู่มือผู้ใช้แยก หากไม่มีหน้าจอจริง"
+    }
+  ],
+  "systems": [
+    {
+      "id": "office",
+      "title": "บริหารงานสมาคม",
+      "manuals": [
+        "sems",
+        "donation-system",
+        "certificates",
+        "meetings",
+        "meeting-summary",
+        "finance",
+        "people",
+        "association"
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "ทรัพย์สินและพัสดุ",
+      "manuals": [
+        "asset-store",
+        "asset-bulk",
+        "asset-admin",
+        "asset-maintenance",
+        "asset-report",
+        "asset-search",
+        "asset-event"
+      ]
+    },
+    {
+      "id": "event",
+      "title": "กิจกรรมและงานสมโภช",
+      "manuals": [
+        "activity-board",
+        "event-plan",
+        "lantern-monitor",
+        "event-calendar",
+        "led-planner"
+      ]
+    },
+    {
+      "id": "portal",
+      "title": "Web Portal และเอกสารองค์กร",
+      "manuals": [
+        "portal",
+        "manuals-old",
+        "law-docs",
+        "building",
+        "electricity",
+        "water",
+        "portal-admin",
+        "news"
+      ]
+    },
+    {
+      "id": "agong",
+      "title": "อากงอาม่าออนไลน์",
+      "manuals": [
+        "agong",
+        "install-agong",
+        "greeting",
+        "photo-frame",
+        "charity",
+        "social-activities",
+        "referral",
+        "question-game",
+        "agong-admin",
+        "activity-admin",
+        "gift-admin"
+      ]
+    },
+    {
+      "id": "digital",
+      "title": "ศาลเจ้าดิจิทัล",
+      "manuals": [
+        "digital-hub",
+        "website",
+        "deities",
+        "shrine-history",
+        "shrine-map",
+        "daily-blessing",
+        "donation-public",
+        "faith-lantern",
+        "virtual-tour",
+        "video-tour",
+        "ar-night",
+        "media-deities",
+        "documentary",
+        "khomjiw-tour"
+      ]
+    },
+    {
+      "id": "games",
+      "title": "ศาสตร์มงคลจีน",
+      "manuals": [
+        "game-hub",
+        "xiamsi",
+        "xiamsi-game",
+        "wheel",
+        "fortune-face",
+        "palm",
+        "bazi",
+        "fengshui"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "โคมจิ๋ว AI",
+      "manuals": [
+        "khomjiw",
+        "khomjiw-admin"
+      ]
     }
   ]
 };
